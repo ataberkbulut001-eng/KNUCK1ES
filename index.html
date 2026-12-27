@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KNUCKIES — Resmi PUBG Mobile Ayar &amp; Sosyal Medya Sayfası</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#ff0033',
+              bright: '#ff1a47',
+              dark: '#b30024',
+              deep: '#660014'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --crimson: #ff0033;
+      --crimson-bright: #ff1a47;
+      --surface: #09090b;
+      --card: #121216;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--surface);
+      color: #ffffff;
+    }
+
+    body {
+      background-color: var(--surface);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 0, 51, 0.22), transparent 52%),
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.05), transparent 36%),
+        radial-gradient(circle at 15% 65%, rgba(255, 0, 51, 0.14), transparent 45%);
+      min-height: 100vh;
+    }
+
+    .tri-bg {
+      background-image:
+        linear-gradient(30deg, rgba(255, 0, 51, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(255, 0, 51, 0.18) 87.5%, rgba(255, 0, 51, 0.18)),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.08) 87.5%, rgba(255, 255, 255, 0.08)),
+        linear-gradient(30deg, rgba(255, 0, 51, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(255, 0, 51, 0.18) 87.5%, rgba(255, 0, 51, 0.18)),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.08) 87.5%, rgba(255, 0, 51, 0.08)),
+        linear-gradient(60deg, rgba(255, 0, 51, 0.11) 25%, transparent 25.5%, transparent 75%, rgba(255, 0, 51, 0.11) 75%, rgba(255, 0, 51, 0.11)),
+        linear-gradient(60deg, rgba(255, 0, 51, 0.11) 25%, transparent 25.5%, transparent 75%, rgba(255, 0, 51, 0.11) 75%, rgba(255, 0, 51, 0.11));
+      background-size: 48px 84px;
+      background-position: 0 0, 0 0, 24px 42px, 24px 42px, 0 0, 24px 42px;
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(18, 18, 22, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .crimson-border {
+      border-color: rgba(255, 0, 51, 0.55);
+      box-shadow: 0 0 28px rgba(255, 0, 51, 0.16);
+    }
+  </style>
+</head>
+<body class="text-white antialiased selection:bg-[#ff0033] selection:text-white">
+  <!-- Üst Menü -->
+  <header class="sticky top-0 z-40 border-b border-white/15 bg-black/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-[#ff0033] bg-zinc-900">
+          <img id="headerAvatarPreview" alt="KNUCKIES" class="hidden h-full w-full object-cover" />
+          <span id="headerAvatarFallback" class="text-sm font-black tracking-tight text-white">K</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-black tracking-wider text-white">KNUCKIES</span>
+            <span class="rounded bg-[#ff0033] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">MVP</span>
+          </div>
+          <p class="text-xs text-zinc-300">@knuck1esmvp</p>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-2 text-xs font-semibold sm:gap-4 sm:text-sm">
+        <a href="#kontrol" class="rounded-lg px-2.5 py-1.5 text-zinc-200 transition hover:bg-white/10 hover:text-white">Kontrol Düzeni</a>
+        <a href="#hassasiyet" class="rounded-lg px-2.5 py-1.5 text-zinc-200 transition hover:bg-white/10 hover:text-white">Hassasiyet</a>
+        <a href="#sosyal" class="rounded-lg px-2.5 py-1.5 text-zinc-200 transition hover:bg-white/10 hover:text-white">Sosyal Medya</a>
+        <label class="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition hover:border-[#ff0033] hover:bg-[#ff0033]">
+          Arka Plan
+          <input id="bgInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Bölümü -->
+  <section id="top" class="relative overflow-hidden border-b border-white/15 py-14 sm:py-20">
+    <div id="heroSection" class="tri-bg pointer-events-none absolute inset-0 opacity-90"></div>
+    <div id="heroBgImage" class="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-500"></div>
+    <div id="heroBgOverlay" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/80 to-[#09090b] opacity-0 transition-opacity duration-500"></div>
+
+    <div class="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 text-center">
+      <div class="group relative mb-5">
+        <div class="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-4 border-[#ff0033] bg-zinc-950 shadow-[0_0_35px_rgba(255,0,51,0.45)]">
+          <img id="heroAvatarPreview" alt="KNUCKIES Profil" class="hidden h-full w-full object-cover" />
+          <span id="heroAvatarFallback" class="text-4xl font-black tracking-tight text-white">K</span>
+        </div>
+        <label class="mt-2 inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-black/80 px-3 py-1 text-[11px] font-semibold text-white transition hover:border-[#ff0033] hover:bg-[#ff0033]">
+          Profil Seç
+          <input id="profileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+        </label>
+      </div>
+
+      <span class="mb-2 inline-flex items-center gap-2 rounded-full border border-[#ff0033]/60 bg-[#ff0033]/20 px-4 py-1 text-xs font-bold uppercase tracking-widest text-white">
+        PUBG Mobile Resmi Ayar &amp; Sosyal Medya Sayfası
+      </span>
+
+      <h1 class="text-4xl font-black tracking-tight text-white sm:text-6xl">
+        KNUCKIES
+      </h1>
+      <p class="mt-1 text-base font-semibold text-[#ff1a47] sm:text-lg">
+        PUBG Mobile İçerik Üreticisi &amp; Yayıncı • @knuck1esmvp
+      </p>
+
+      <!-- Oyun ID -->
+      <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-white/20 bg-black/75 px-5 py-2.5 backdrop-blur">
+        <span class="text-xs font-bold uppercase tracking-wider text-zinc-300">Oyun ID</span>
+        <span class="font-mono text-lg font-black tracking-wider text-white">5399976773</span>
+        <button
+          type="button"
+          onclick="copyText('5399976773', 'Oyun ID kopyalandı!')"
+          class="rounded-lg bg-[#ff0033] px-3 py-1 text-xs font-bold text-white transition hover:bg-[#ff1a47] active:scale-95"
+        >
+          Kopyala
+        </button>
+      </div>
+
+      <!-- Cihaz & Kontrol Kartları -->
+      <div class="mt-8 grid w-full max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div class="glass-card rounded-2xl p-3.5 text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Cihaz</p>
+          <p class="mt-1 text-sm font-extrabold text-white">iPhone 17</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Kontrol</p>
+          <p class="mt-1 text-sm font-extrabold text-white">4 Parmak</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Jiroskop</p>
+          <p class="mt-1 text-sm font-extrabold text-[#ff1a47]">Her Zaman Açık</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">ADS</p>
+          <p class="mt-1 text-sm font-extrabold text-zinc-200">Kapalı</p>
+        </div>
+        <div class="glass-card crimson-border rounded-2xl p-3.5 text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">Koşu Hassasiyeti</p>
+          <p class="mt-1 font-mono text-base font-black text-white">100</p>
+        </div>
+        <div class="glass-card crimson-border rounded-2xl p-3.5 text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">3. Şahıs Bakış</p>
+          <p class="mt-1 font-mono text-base font-black text-white">80</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-6xl space-y-14 px-4 py-12">
+    <!-- Kontrol (Buton) Düzeni -->
+    <section id="kontrol" class="space-y-5">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ff1a47]">HUD / Claw</span>
+          <h2 class="text-2xl font-black text-white sm:text-3xl">Kontrol (Buton) Düzeni</h2>
+          <p class="text-sm text-zinc-300">Önce paylaşım kodunu kopyala, hemen altında kendi buton ekran görüntünü yükle.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-[#ff0033]/60 bg-zinc-950 px-4 py-2.5">
+          <span class="text-xs font-semibold text-zinc-300">4 Parmak Claw:</span>
+          <span class="font-mono text-sm font-extrabold text-white">1-7660-0205-5197-0722-414</span>
+          <button
+            type="button"
+            onclick="copyText('1-7660-0205-5197-0722-414', 'Buton kodu kopyalandı!')"
+            class="rounded-lg bg-[#ff0033] px-3 py-1 text-xs font-bold text-white transition hover:bg-[#ff1a47]"
+          >
+            Kopyala
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card crimson-border overflow-hidden rounded-3xl p-4 sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-white">Kontrol (Buton) Düzeni Ekran Görüntüsü</h3>
+            <p class="text-xs text-zinc-400">16:9 Önizleme • Cihazından PNG/JPG seç</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:border-[#ff0033] hover:bg-[#ff0033]">
+              Görsel Seç / Değiştir
+              <input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleImageUpload(event, 'layout')" class="hidden" />
+            </label>
+            <button
+              id="zoom-btn-layout"
+              type="button"
+              onclick="openLightbox('layout', 'Kontrol (Buton) Düzeni')"
+              class="hidden rounded-xl border border-white/25 bg-zinc-900 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white hover:text-black"
+            >
+              Büyüt
+            </button>
+          </div>
+        </div>
+
+        <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black/70">
+          <img id="preview-layout" alt="Kontrol Düzeni" class="hidden h-full w-full object-contain" />
+          <div id="placeholder-layout" class="flex h-full flex-col items-center justify-center p-6 text-center">
+            <p class="text-sm font-bold text-white">Buton Düzeni Ekran Görüntüsünü Yüklemek İçin Tıkla</p>
+            <p class="mt-1 text-xs text-zinc-400">Kalıcı görünüm için <code class="text-[#ff1a47]">images/buton-duzeni.jpg</code> dosyasını ekleyebilirsin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hassasiyet Ayarları -->
+    <section id="hassasiyet" class="space-y-5">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ff1a47]">Sensitivity</span>
+          <h2 class="text-2xl font-black text-white sm:text-3xl">Hassasiyet Ayarları &amp; Ekran Görüntüleri</h2>
+          <p class="text-sm text-zinc-300">Hassasiyet kodunu kopyala, ekran görüntülerini ekle ve tüm değerleri incele.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-[#ff0033]/60 bg-zinc-950 px-4 py-2.5">
+          <span class="text-xs font-semibold text-zinc-300">Jiroskop &amp; Lens:</span>
+          <span class="font-mono text-sm font-extrabold text-white">1-7706-7472-9958-7691-233</span>
+          <button
+            type="button"
+            onclick="copyText('1-7706-7472-9958-7691-233', 'Hassasiyet kodu kopyalandı!')"
+            class="rounded-lg bg-[#ff0033] px-3 py-1 text-xs font-bold text-white transition hover:bg-[#ff1a47]"
+          >
+            Kopyala
+          </button>
+        </div>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <!-- Jiroskop Üst -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Jiroskop Hassasiyeti (Üst)</h3>
+              <p class="text-xs text-zinc-400">Jiroskop (Üst) • 16:9</p>
+            </div>
+            <div class="flex gap-2">
+              <label class="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#ff0033]">
+                Görsel Seç
+                <input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleImageUpload(event, 'gyro-top')" class="hidden" />
+              </label>
+              <button id="zoom-btn-gyro-top" type="button" onclick="openLightbox('gyro-top', 'Jiroskop Hassasiyeti (Üst)')" class="hidden rounded-lg border border-white/25 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-white hover:text-black">Büyüt</button>
+            </div>
+          </div>
+          <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black/70">
+            <img id="preview-gyro-top" alt="Jiroskop Üst" class="hidden h-full w-full object-contain" />
+            <div id="placeholder-gyro-top" class="flex h-full items-center justify-center p-4 text-xs text-zinc-400">images/jiroskop-ust.jpg</div>
+          </div>
+        </div>
+
+        <!-- Jiroskop Alt -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Jiroskop Hassasiyeti (Alt)</h3>
+              <p class="text-xs text-zinc-400">Jiroskop (Alt) • 16:9</p>
+            </div>
+            <div class="flex gap-2">
+              <label class="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#ff0033]">
+                Görsel Seç
+                <input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleImageUpload(event, 'gyro-bottom')" class="hidden" />
+              </label>
+              <button id="zoom-btn-gyro-bottom" type="button" onclick="openLightbox('gyro-bottom', 'Jiroskop Hassasiyeti (Alt)')" class="hidden rounded-lg border border-white/25 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-white hover:text-black">Büyüt</button>
+            </div>
+          </div>
+          <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black/70">
+            <img id="preview-gyro-bottom" alt="Jiroskop Alt" class="hidden h-full w-full object-contain" />
+            <div id="placeholder-gyro-bottom" class="flex h-full items-center justify-center p-4 text-xs text-zinc-400">images/jiroskop-alt.jpg</div>
+          </div>
+        </div>
+
+        <!-- Kamera Lens -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Kamera Hassasiyeti (Lens)</h3>
+              <p class="text-xs text-zinc-400">Kamera (Lens) • 16:9</p>
+            </div>
+            <div class="flex gap-2">
+              <label class="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#ff0033]">
+                Görsel Seç
+                <input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleImageUpload(event, 'lens')" class="hidden" />
+              </label>
+              <button id="zoom-btn-lens" type="button" onclick="openLightbox('lens', 'Kamera Hassasiyeti (Lens)')" class="hidden rounded-lg border border-white/25 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-white hover:text-black">Büyüt</button>
+            </div>
+          </div>
+          <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black/70">
+            <img id="preview-lens" alt="Kamera Lens" class="hidden h-full w-full object-contain" />
+            <div id="placeholder-lens" class="flex h-full items-center justify-center p-4 text-xs text-zinc-400">images/kamera-lens.jpg</div>
+          </div>
+        </div>
+
+        <!-- Serbest Bakış & ADS -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Serbest Bakış &amp; ADS</h3>
+              <p class="text-xs text-zinc-400">Serbest Bakış &amp; ADS • 16:9</p>
+            </div>
+            <div class="flex gap-2">
+              <label class="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#ff0033]">
+                Görsel Seç
+                <input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleImageUpload(event, 'ads')" class="hidden" />
+              </label>
+              <button id="zoom-btn-ads" type="button" onclick="openLightbox('ads', 'Serbest Bakış & ADS')" class="hidden rounded-lg border border-white/25 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-white hover:text-black">Büyüt</button>
+            </div>
+          </div>
+          <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black/70">
+            <img id="preview-ads" alt="Serbest Bakış & ADS" class="hidden h-full w-full object-contain" />
+            <div id="placeholder-ads" class="flex h-full items-center justify-center p-4 text-xs text-zinc-400">images/serbest-bakis-ads.jpg</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADS Hassasiyeti Notu -->
+      <div class="glass-card crimson-border flex flex-col items-start justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-[#ff1a47]">Jiroskop (Her Zaman Açık) • Kamera (Lens) • Serbest Bakış &amp; ADS</p>
+          <h3 class="mt-1 text-lg font-extrabold text-white">ADS Hassasiyeti</h3>
+          <p class="text-sm text-zinc-300">Tüm nişan alma ve ateş etme kontrolü Jiroskop ile sağlanır.</p>
+        </div>
+        <span class="rounded-xl border border-white/25 bg-white px-4 py-2 text-xs font-black tracking-widest text-black">
+          KAPALI
+        </span>
+      </div>
+    </section>
+
+    <!-- Sosyal Medya -->
+    <section id="sosyal" class="space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#ff1a47]">Social</span>
+        <h2 class="text-2xl font-black text-white sm:text-3xl">Sosyal Medya Hesapları</h2>
+        <p class="text-sm text-zinc-300">Herhangi bir karta tıklayarak hesaba ulaşabilirsin.</p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        <!-- YouTube -->
+        <div class="glass-card flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#ff0033]">
+          <a href="https://www.youtube.com/@knuck1esmvp" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-[#ff0033] px-2.5 py-1 text-xs font-black text-white">YouTube</span>
+              <span class="text-xs text-zinc-400 transition group-hover:text-white">Aç ↗</span>
+            </div>
+            <p class="mt-4 text-lg font-extrabold text-white">@knuck1esmvp</p>
+          </a>
+          <button type="button" onclick="copyText('@knuck1esmvp', 'YouTube kullanıcı adı kopyalandı!')" class="mt-4 w-full rounded-xl border border-white/20 bg-white/10 py-2 text-xs font-bold text-white transition hover:border-[#ff0033] hover:bg-[#ff0033]">
+            Kopyala
+          </button>
+        </div>
+
+        <!-- TikTok -->
+        <div class="glass-card flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#ff0033]">
+          <a href="https://www.tiktok.com/@knuck1esmvp" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-white px-2.5 py-1 text-xs font-black text-black">TikTok</span>
+              <span class="text-xs text-zinc-400 transition group-hover:text-white">Aç ↗</span>
+            </div>
+            <p class="mt-4 text-lg font-extrabold text-white">@knuck1esmvp</p>
+          </a>
+          <button type="button" onclick="copyText('@knuck1esmvp', 'TikTok kullanıcı adı kopyalandı!')" class="mt-4 w-full rounded-xl border border-white/20 bg-white/10 py-2 text-xs font-bold text-white transition hover:border-[#ff0033] hover:bg-[#ff0033]">
+            Kopyala
+          </button>
+        </div>
+
+        <!-- Instagram -->
+        <div class="glass-card flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#ff0033]">
+          <a href="https://www.instagram.com/knuck1esmvp" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-[#ff0033] px-2.5 py-1 text-xs font-black text-white">Instagram</span>
+              <span class="text-xs text-zinc-400 transition group-hover:text-white">Aç ↗</span>
+            </div>
+            <p class="mt-4 text-lg font-extrabold text-white">@knuck1esmvp</p>
+          </a>
+          <button type="button" onclick="copyText('@knuck1esmvp', 'Instagram kullanıcı adı kopyalandı!')" class="mt-4 w-full rounded-xl border border-white/20 bg-white/10 py-2 text-xs font-bold text-white transition hover:border-[#ff0033] hover:bg-[#ff0033]">
+            Kopyala
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/15 bg-black/70 py-6 text-center text-xs text-zinc-400">
+    © 2026 KNUCKIES • @knuck1esmvp • ID: 5399976773 • Tüm Hakları Saklıdır
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur" onclick="closeLightbox()">
+    <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
+      <div class="mb-3 flex items-center justify-between">
+        <h4 id="lightboxTitle" class="text-sm font-bold text-white"></h4>
+        <button type="button" onclick="closeLightbox()" class="rounded-lg bg-[#ff0033] px-3 py-1 text-xs font-bold text-white">Kapat</button>
+      </div>
+      <img id="lightboxImage" alt="Büyütülmüş Görsel" class="max-h-[82vh] w-full rounded-2xl border border-white/20 object-contain bg-black" />
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 rounded-xl border border-[#ff0033] bg-zinc-950 px-4 py-2.5 text-sm font-bold text-white opacity-0 shadow-2xl transition-all duration-300">
+    Kopyalandı!
+  </div>
+
+  <script>
+    const uploadedImages = {};
+    let toastTimer = null;
+
+    const DEFAULT_IMAGES = {
+      profile: 'images/profil.jpg',
+      bg: 'images/arkaplan.jpg',
+      layout: 'images/buton-duzeni.jpg',
+      'gyro-top': 'images/jiroskop-ust.jpg',
+      'gyro-bottom': 'images/jiroskop-alt.jpg',
+      lens: 'images/kamera-lens.jpg',
+      ads: 'images/serbest-bakis-ads.jpg'
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg || 'Kopyalandı!';
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(label);
+    }
+
+    function applyProfileImage(src) {
+      uploadedImages.profile = src;
+      ['headerAvatarPreview', 'heroAvatarPreview'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.src = src;
+          el.classList.remove('hidden');
+        }
+      });
+      ['headerAvatarFallback', 'heroAvatarFallback'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function applyBackgroundImage(src) {
+      uploadedImages.bg = src;
+      const bgDiv = document.getElementById('heroBgImage');
+      const overlayDiv = document.getElementById('heroBgOverlay');
+      const heroSection = document.getElementById('heroSection');
+      if (bgDiv) {
+        bgDiv.style.backgroundImage = `url('${src}')`;
+        bgDiv.classList.remove('opacity-0');
+        bgDiv.classList.add('opacity-100');
+      }
+      if (overlayDiv) {
+        overlayDiv.classList.remove('opacity-0');
+        overlayDiv.classList.add('opacity-100');
+      }
+      if (heroSection) heroSection.classList.remove('tri-bg');
+    }
+
+    function applySlotImage(key, src) {
+      uploadedImages[key] = src;
+      const preview = document.getElementById('preview-' + key);
+      const placeholder = document.getElementById('placeholder-' + key);
+      const zoomBtn = document.getElementById('zoom-btn-' + key);
+      if (preview) {
+        preview.src = src;
+        preview.classList.remove('hidden');
+      }
+      if (placeholder) placeholder.classList.add('hidden');
+      if (zoomBtn) zoomBtn.classList.remove('hidden');
+    }
+
+    function handleImageUpload(event, key) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const src = e.target.result;
+        if (key === 'profile') applyProfileImage(src);
+        else if (key === 'bg') applyBackgroundImage(src);
+        else applySlotImage(key, src);
+        showToast('Görsel yüklendi!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openLightbox(key, title) {
+      const src = uploadedImages[key];
+      if (!src) return;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxImage').src = src;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    function loadDefaultImages() {
+      const pImg = new Image();
+      pImg.onload = () => applyProfileImage(DEFAULT_IMAGES.profile);
+      pImg.src = DEFAULT_IMAGES.profile;
+
+      const bImg = new Image();
+      bImg.onload = () => applyBackgroundImage(DEFAULT_IMAGES.bg);
+      bImg.src = DEFAULT_IMAGES.bg;
+
+      ['layout', 'gyro-top', 'gyro-bottom', 'lens', 'ads'].forEach((key) => {
+        const img = new Image();
+        img.onload = () => applySlotImage(key, DEFAULT_IMAGES[key]);
+        img.src = DEFAULT_IMAGES[key];
+      });
+    }
+
+    document.getElementById('profileInput').addEventListener('change', (e) => handleImageUpload(e, 'profile'));
+    document.getElementById('bgInput').addEventListener('change', (e) => handleImageUpload(e, 'bg'));
+    window.addEventListener('DOMContentLoaded', loadDefaultImages);
+  </script>
+</body>
+</html>
